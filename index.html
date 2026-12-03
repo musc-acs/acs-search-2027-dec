@@ -7,7 +7,7 @@
 <title>ACS Search Committee Review</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
-/* Layout: two columns on desktop - alphabetical candidate list on the left, the reviewer's own top-8 slate pinned on the right; stacked on phones */
+/* Layout: two columns on desktop - candidates grouped by status on the left, the reviewer's warm hold / pass response pinned on the right; stacked on phones */
 :root{
   --paper:#f4f2ed; --surface:#fffefb; --surface-2:#eeebe4;
   --ink:#16232b; --muted:#5f6d72; --faint:#8c979b;
@@ -113,26 +113,40 @@ pre.preview{font-family:var(--mono); font-size:11.5px; white-space:pre-wrap; bac
   .pick{margin-left:0; width:100%}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.grp{margin:26px 0 10px; padding:10px 14px; border-left:6px solid var(--gc); background:var(--gs)}
+.grp:first-child{margin-top:0}
+.grp h2{font-family:var(--display); font-size:17px; font-weight:700; margin:0; color:var(--gc)}
+.grp p{margin:2px 0 0; font-size:13px; color:var(--muted)}
+.g-pursue{--gc:var(--good); --gs:var(--accent-soft)}
+.g-warm{--gc:var(--gold); --gs:var(--gold-soft)}
+.g-new2,.g-new1{--gc:var(--new); --gs:var(--new-soft)}
+:root{--new:#6a3fa0; --new-soft:#eee6f8}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--new:#bf9cf0; --new-soft:#2a2240}}
+:root[data-theme="dark"]{--new:#bf9cf0; --new-soft:#2a2240}
+.cand.c-pursue{box-shadow:inset 4px 0 0 var(--good)}
+.cand.c-warm{box-shadow:inset 4px 0 0 var(--gold)}
+.cand.c-new1,.cand.c-new2{box-shadow:inset 4px 0 0 var(--new)}
+.tag{display:inline-block; font-family:var(--mono); font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; border:1px solid var(--line); color:var(--muted); padding:2px 7px; margin-left:8px; vertical-align:middle; font-weight:500}
+.tag.new{border-color:var(--new); color:var(--new); background:var(--new-soft)}
+.vote{margin-left:auto; display:flex; gap:6px}
+.vote button{font-family:var(--mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase; border:1px solid var(--line); background:var(--surface); color:var(--ink); padding:5px 11px}
+.vote button.on.w{background:var(--gold); border-color:var(--gold); color:var(--surface)}
+.vote button.on.p{background:var(--bad); border-color:var(--bad); color:var(--surface)}
+.resp{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:4px}
+.resp li{display:flex; justify-content:space-between; gap:8px; padding:6px 8px; border:1px solid var(--line-soft); background:var(--surface-2); font-size:13.5px}
+.resp li span:last-child{font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--faint)}
+.resp li.w span:last-child{color:var(--gold); font-weight:600}
+.resp li.p span:last-child{color:var(--bad); font-weight:600}
+.outs{display:flex; flex-direction:column; gap:4px; margin:0 0 12px}
+.outs label{display:flex; gap:8px; align-items:center; font-size:13.5px}
+.slate h3{font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); font-weight:500; margin:14px 0 6px}
+@media (max-width:520px){.vote{margin-left:0; width:100%}.vote button{flex:1}}
 </style>
 </head>
 <body>
-<script type="application/json" id="config">{"folderLink": "https://www.dropbox.com/scl/fo/ox36mb7z8v2o6dgcjpecd/AC7Pt6AJLz4T4W80MUTT4Ho?rlkey=xn6lfi4xnn5xvg81qvges8w6h&st=nkvp6gx5&dl=0", "to": "holena@musc.edu", "cc": "musc.acs.claude@gmail.com", "deadline": "", "updated": "2026-12-02"}</script>
+<script type="application/json" id="config">{"folderLink": "https://www.dropbox.com/scl/fo/ox36mb7z8v2o6dgcjpecd/AC7Pt6AJLz4T4W80MUTT4Ho?rlkey=xn6lfi4xnn5xvg81qvges8w6h&st=nkvp6gx5&dl=0", "to": "holena@musc.edu", "cc": "musc.acs.claude@gmail.com", "deadline": "", "updated": "2026-12-03"}</script>
 <script type="application/json" id="data">[
- {
-  "id": "akintonwa",
-  "last": "Akintonwa",
-  "first": "Oluwatumininu",
-  "name": "Oluwatumininu Akintonwa, MD",
-  "post": "MIS and Bariatric Surgery Fellow, UTHealth Houston; SCC fellowship, Cedars-Sinai (2026)",
-  "training": "General Surgery, Jackson Memorial / University of Miami, 2020-2025 (Chief Resident)",
-  "avail": "Completes MIS fellowship 2027",
-  "docs": [
-   {
-    "label": "CV",
-    "file": "Akintonwa_Oluwatumininu_CV.pdf"
-   }
-  ]
- },
  {
   "id": "allen",
   "last": "Allen",
@@ -146,7 +160,8 @@ pre.preview{font-family:var(--mono); font-size:11.5px; white-space:pre-wrap; bac
     "label": "CV",
     "file": "Allen_Rebecca_CV.pdf"
    }
-  ]
+  ],
+  "group": "new1"
  },
  {
   "id": "baginski",
@@ -165,22 +180,8 @@ pre.preview{font-family:var(--mono); font-size:11.5px; white-space:pre-wrap; bac
     "label": "Cover letter",
     "file": "Baginski_Bryana_CoverLetter.pdf"
    }
-  ]
- },
- {
-  "id": "bashan",
-  "last": "Bashan-Gilzenrat",
-  "first": "K. Aviva",
-  "name": "K. Aviva Bashan-Gilzenrat, MD, FACS",
-  "post": "Attending Trauma / ACS / SCC Surgeon, WellStar Kennestone (Level I), Marietta GA; Clinical Assistant Professor, Medical College of Georgia (2026)",
-  "training": "General Surgery, Emory, 2008-2013; Burn fellowship, Emory / Grady, 2013-2014; SCC fellowship, UNC Chapel Hill, 2014-2015",
-  "avail": "Mid-career attending; availability not stated",
-  "docs": [
-   {
-    "label": "CV",
-    "file": "BashanGilzenrat_Aviva_CV.pdf"
-   }
-  ]
+  ],
+  "group": "pursue"
  },
  {
   "id": "botwinick",
@@ -195,41 +196,8 @@ pre.preview{font-family:var(--mono); font-size:11.5px; white-space:pre-wrap; bac
     "label": "CV",
     "file": "Botwinick_Isadora_CV.pdf"
    }
-  ]
- },
- {
-  "id": "cherfan",
-  "last": "Cherfan",
-  "first": "Patrick",
-  "name": "Patrick Cherfan, MD",
-  "post": "Surgical Critical Care Fellow, USF / Tampa General",
-  "training": "General Surgery, Jackson Memorial / University of Miami, 2021-2026 (Administrative Chief)",
-  "avail": "August 2027",
-  "docs": [
-   {
-    "label": "CV",
-    "file": "Cherfan_Patrick_CV.pdf"
-   }
-  ]
- },
- {
-  "id": "dornbush",
-  "last": "Dornbush",
-  "first": "Carine",
-  "name": "Carine Dornbush, MD",
-  "post": "Surgical Critical Care Fellow, University of Iowa; Visiting Instructor, Acute Care Surgery, Iowa, 2025-2026",
-  "training": "General Surgery, University of Iowa, 2020-2025 (Education Chief)",
-  "avail": "July 2027",
-  "docs": [
-   {
-    "label": "CV",
-    "file": "Dornbush_Carine_CV.pdf"
-   },
-   {
-    "label": "Statement of interest",
-    "file": "Dornbush_Carine_CoverLetter.pdf"
-   }
-  ]
+  ],
+  "group": "new1"
  },
  {
   "id": "evans",
@@ -248,7 +216,8 @@ pre.preview{font-family:var(--mono); font-size:11.5px; white-space:pre-wrap; bac
     "label": "Educator portfolio",
     "file": "Evans_Kelsey_EducatorPortfolio.pdf"
    }
-  ]
+  ],
+  "group": "pursue"
  },
  {
   "id": "fletcher",
@@ -267,7 +236,8 @@ pre.preview{font-family:var(--mono); font-size:11.5px; white-space:pre-wrap; bac
     "label": "Cover letter",
     "file": "Fletcher_Kelsey_CoverLetter.pdf"
    }
-  ]
+  ],
+  "group": "warm"
  },
  {
   "id": "francois",
@@ -282,26 +252,8 @@ pre.preview{font-family:var(--mono); font-size:11.5px; white-space:pre-wrap; bac
     "label": "CV",
     "file": "Francois_JeanLuc_CV.pdf"
    }
-  ]
- },
- {
-  "id": "garciawhitlock",
-  "last": "Garcia Whitlock",
-  "first": "Anna",
-  "name": "Anna E. Garcia Whitlock, MD, PhD",
-  "post": "Trauma, Emergency Surgery and SCC Fellow, University of Pennsylvania",
-  "training": "General Surgery, University of Pennsylvania, 2015-2025 (Chief Resident); PhD 2023",
-  "avail": "August 2027",
-  "docs": [
-   {
-    "label": "CV",
-    "file": "GarciaWhitlock_Anna_CV.pdf"
-   },
-   {
-    "label": "Cover letter",
-    "file": "GarciaWhitlock_Anna_CoverLetter.pdf"
-   }
-  ]
+  ],
+  "group": "new1"
  },
  {
   "id": "georgeades",
@@ -320,41 +272,8 @@ pre.preview{font-family:var(--mono); font-size:11.5px; white-space:pre-wrap; bac
     "label": "Cover letter",
     "file": "Georgeades_Christina_CoverLetter.pdf"
    }
-  ]
- },
- {
-  "id": "glover",
-  "last": "Glover",
-  "first": "Mark",
-  "name": "Mark Andrew Glover, DO",
-  "post": "SCC and Trauma Surgery Fellow, Stroger Hospital of Cook County",
-  "training": "General Surgery, Trinity Health Oakland / Wayne State, 2021-2026",
-  "avail": "July 2027",
-  "docs": [
-   {
-    "label": "CV",
-    "file": "Glover_Mark_CV.pdf"
-   }
-  ]
- },
- {
-  "id": "griffin",
-  "last": "Griffin",
-  "first": "Ashlee",
-  "name": "Ashlee M. Griffin, DO",
-  "post": "Trauma, Acute Care and Critical Care Surgeon, locum tenens; Mountain Ridge Medical Center (Level II), 2024-2026",
-  "training": "General Surgery and SCC fellowship, University of Mississippi Medical Center, 2018-2024",
-  "avail": "In practice; availability not stated",
-  "docs": [
-   {
-    "label": "CV",
-    "file": "Griffin_Ashlee_CV.pdf"
-   },
-   {
-    "label": "Cover letter",
-    "file": "Griffin_Ashlee_CoverLetter.pdf"
-   }
-  ]
+  ],
+  "group": "pursue"
  },
  {
   "id": "helmken",
@@ -373,7 +292,8 @@ pre.preview{font-family:var(--mono); font-size:11.5px; white-space:pre-wrap; bac
     "label": "Letter of interest",
     "file": "Helmken_Cord_CoverLetter.pdf"
    }
-  ]
+  ],
+  "group": "new1"
  },
  {
   "id": "higgins",
@@ -388,7 +308,8 @@ pre.preview{font-family:var(--mono); font-size:11.5px; white-space:pre-wrap; bac
     "label": "CV",
     "file": "Higgins_Sean_CV.pdf"
    }
-  ]
+  ],
+  "group": "new2"
  },
  {
   "id": "karcher",
@@ -407,7 +328,8 @@ pre.preview{font-family:var(--mono); font-size:11.5px; white-space:pre-wrap; bac
     "label": "Cover letter",
     "file": "Karcher_Brandon_CoverLetter.pdf"
    }
-  ]
+  ],
+  "group": "warm"
  },
  {
   "id": "keith",
@@ -422,26 +344,8 @@ pre.preview{font-family:var(--mono); font-size:11.5px; white-space:pre-wrap; bac
     "label": "CV",
     "file": "Keith_Britny_CV.pdf"
    }
-  ]
- },
- {
-  "id": "kovalev",
-  "last": "Kovalev",
-  "first": "Vitaley",
-  "name": "Vitaley Kovalev, DO, MPH, MS",
-  "post": "Surgical Critical Care Fellow, UC Irvine",
-  "training": "General Surgery, Riverside University Health System, 2021-2026; acute care surgery PA 2013-2021",
-  "avail": "July 2027",
-  "docs": [
-   {
-    "label": "CV",
-    "file": "Kovalev_Vitaley_CV.pdf"
-   },
-   {
-    "label": "Letter of interest",
-    "file": "Kovalev_Vitaley_CoverLetter.pdf"
-   }
-  ]
+  ],
+  "group": "new2"
  },
  {
   "id": "liechty",
@@ -460,26 +364,8 @@ pre.preview{font-family:var(--mono); font-size:11.5px; white-space:pre-wrap; bac
     "label": "Cover letter",
     "file": "Liechty_Andrew_CoverLetter.pdf"
    }
-  ]
- },
- {
-  "id": "locklear",
-  "last": "Locklear",
-  "first": "Taylor",
-  "name": "Taylor Locklear, MD",
-  "post": "SCC / Trauma Fellow, University of Miami / Jackson Memorial / Ryder",
-  "training": "General Surgery, Grand Strand Medical Center, Myrtle Beach, 2021-2026 (Academic Chief); MD, MUSC 2021",
-  "avail": "2027",
-  "docs": [
-   {
-    "label": "CV",
-    "file": "Locklear_Taylor_CV.pdf"
-   },
-   {
-    "label": "Cover letter",
-    "file": "Locklear_Taylor_CoverLetter.pdf"
-   }
-  ]
+  ],
+  "group": "warm"
  },
  {
   "id": "mace",
@@ -498,41 +384,8 @@ pre.preview{font-family:var(--mono); font-size:11.5px; white-space:pre-wrap; bac
     "label": "Cover letter",
     "file": "Mace_Eric_CoverLetter.pdf"
    }
-  ]
- },
- {
-  "id": "parikh",
-  "last": "Parikh",
-  "first": "Malhar",
-  "name": "Malhar Parikh, MD",
-  "post": "Trauma / Surgical Critical Care Fellow, Oregon Health & Science University",
-  "training": "General Surgery, Temple University Hospital, 2021-2026",
-  "avail": "August 2027",
-  "docs": [
-   {
-    "label": "CV",
-    "file": "Parikh_Malhar_CV.pdf"
-   },
-   {
-    "label": "Cover letter",
-    "file": "Parikh_Malhar_CoverLetter.pdf"
-   }
-  ]
- },
- {
-  "id": "payne",
-  "last": "Payne",
-  "first": "Kristen",
-  "name": "Kristen C. Payne, DO",
-  "post": "Trauma and Acute Care Surgeon, University Health San Antonio, 2025-2026; SCC fellowship, UT Health San Antonio (completed August 2026)",
-  "training": "General Surgery, Medical City Plano, 2020-2025 (Administrative Chief)",
-  "avail": "Fellowship complete; availability not stated",
-  "docs": [
-   {
-    "label": "CV",
-    "file": "Payne_Kristen_CV.pdf"
-   }
-  ]
+  ],
+  "group": "warm"
  },
  {
   "id": "rauh",
@@ -551,7 +404,8 @@ pre.preview{font-family:var(--mono); font-size:11.5px; white-space:pre-wrap; bac
     "label": "Cover letter",
     "file": "Rauh_Jessica_CoverLetter.pdf"
    }
-  ]
+  ],
+  "group": "new2"
  },
  {
   "id": "reese",
@@ -566,7 +420,8 @@ pre.preview{font-family:var(--mono); font-size:11.5px; white-space:pre-wrap; bac
     "label": "CV",
     "file": "Reese_Miles_CV.pdf"
    }
-  ]
+  ],
+  "group": "pursue"
  },
  {
   "id": "schoonmaker",
@@ -581,7 +436,9 @@ pre.preview{font-family:var(--mono); font-size:11.5px; white-space:pre-wrap; bac
     "label": "CV",
     "file": "Schoonmaker_Grant_CV.pdf"
    }
-  ]
+  ],
+  "group": "pursue",
+  "tag": "Internal candidate"
  },
  {
   "id": "stansbury",
@@ -596,7 +453,8 @@ pre.preview{font-family:var(--mono); font-size:11.5px; white-space:pre-wrap; bac
     "label": "CV",
     "file": "Stansbury_Brittany_CV.pdf"
    }
-  ]
+  ],
+  "group": "new2"
  },
  {
   "id": "stephens",
@@ -615,7 +473,8 @@ pre.preview{font-family:var(--mono); font-size:11.5px; white-space:pre-wrap; bac
     "label": "Cover letter",
     "file": "Stephens_Wesley_CoverLetter.pdf"
    }
-  ]
+  ],
+  "group": "warm"
  },
  {
   "id": "thomas",
@@ -630,7 +489,9 @@ pre.preview{font-family:var(--mono); font-size:11.5px; white-space:pre-wrap; bac
     "label": "CV",
     "file": "Thomas_Arielle_CV.pdf"
    }
-  ]
+  ],
+  "group": "pursue",
+  "tag": "Sixth interview slot"
  },
  {
   "id": "torabi",
@@ -649,7 +510,8 @@ pre.preview{font-family:var(--mono); font-size:11.5px; white-space:pre-wrap; bac
     "label": "Cover letter",
     "file": "Torabi_Julia_CoverLetter.pdf"
    }
-  ]
+  ],
+  "group": "new1"
  },
  {
   "id": "wilson",
@@ -668,7 +530,8 @@ pre.preview{font-family:var(--mono); font-size:11.5px; white-space:pre-wrap; bac
     "label": "Cover letter",
     "file": "Wilson_Spencer_CoverLetter.pdf"
    }
-  ]
+  ],
+  "group": "pursue"
  },
  {
   "id": "wishnoff",
@@ -687,18 +550,18 @@ pre.preview{font-family:var(--mono); font-size:11.5px; white-space:pre-wrap; bac
     "label": "Cover letter",
     "file": "Wishnoff_Matt_CoverLetter.pdf"
    }
-  ]
+  ],
+  "group": "new2"
  }
 ]</script>
 <div class="wrap">
   <header class="mast">
     <p class="eyebrow">MUSC Division of Acute Care Surgery &middot; Trauma and Acute Care Surgeon search</p>
     <h1>Search Committee Candidate Review</h1>
-    <p class="standfirst">Applicants are listed alphabetically by last name with their CV and cover letter. Read the materials, then build your top eight and send them in.</p>
-    <div class="howto"><b>How to rank.</b> Click <b>Add to my top 8</b> on a candidate to put them on your slate. Use the arrows to reorder, then <b>Email my ranking</b>. Your slate is kept on this device until you clear it, so you can come back and finish later.</div>
+    <p class="standfirst">Where each active candidate stands after the committee's ranking meeting, with CVs and cover letters. Applicants who arrived after the meeting are grouped at the bottom for your review.</p>
+    <div class="howto"><b>What I need from you.</b> For each applicant under <b>Not yet reviewed</b>, click <b>Warm hold</b> or <b>Pass</b>. If you add anyone to warm hold, tick whom you would move out on the right, then <b>Email my response</b>. Your choices are kept on this device until you clear them.</div>
     <p class="notice" id="notice">Confidential search materials. Please do not forward this link or the documents.</p>
   </header>
-
   <div class="layout">
     <section aria-label="Candidates">
       <div class="toolbar">
@@ -707,131 +570,125 @@ pre.preview{font-family:var(--mono); font-size:11.5px; white-space:pre-wrap; bac
       </div>
       <div class="list" id="list"></div>
     </section>
-
-    <aside class="slate" aria-label="My top 8">
-      <h2>My top 8</h2>
-      <p class="sub" id="slate-sub">0 of 8 chosen. Rank 1 is your strongest candidate.</p>
+    <aside class="slate" aria-label="My response">
+      <h2>My response</h2>
+      <p class="sub" id="sub"></p>
       <div class="field"><label for="reviewer">Your name</label><input type="text" id="reviewer" autocomplete="name" placeholder="As it should appear on the tally"></div>
-      <ol class="slots" id="slots"></ol>
+      <h3>Not yet reviewed</h3>
+      <ul class="resp" id="resp"></ul>
+      <h3>If adding to warm hold, move out</h3>
+      <div class="outs" id="outs"></div>
       <div class="submit">
-        <a class="btn" id="mail" href="#" aria-disabled="true">Email my ranking</a>
-        <button class="btn secondary" id="copy" type="button" disabled>Copy ranking text</button>
-        <button class="btn secondary" id="clear" type="button" disabled>Clear my slate</button>
+        <a class="btn" id="mail" href="#" aria-disabled="true">Email my response</a>
+        <button class="btn secondary" id="copy" type="button" disabled>Copy response text</button>
+        <button class="btn secondary" id="clear" type="button" disabled>Clear my choices</button>
         <div class="status" id="status"></div>
       </div>
       <details><summary style="font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);cursor:pointer;margin-top:10px">What gets sent</summary><pre class="preview" id="preview"></pre></details>
     </aside>
   </div>
-
   <div class="foot" id="foot"></div>
 </div>
-
 <script>
 (function(){
   var cfg = JSON.parse(document.getElementById("config").textContent);
   var data = JSON.parse(document.getElementById("data").textContent);
   data.sort(function(a,b){ return a.last.localeCompare(b.last) || a.first.localeCompare(b.first); });
-  var MAX = 8, KEY = "acs-search-2027-slate";
-  var slate = [], reviewer = "";
-  try { var s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && Array.isArray(s.slate)) { slate = s.slate.filter(function(id){ return byId(id); }); reviewer = s.reviewer || ""; } } catch(e){}
-
-  function byId(id){ for (var i = 0; i < data.length; i++) if (data[i].id === id) return data[i]; return null; }
+  var GROUPS = [
+    ["pursue","Selected for a virtual interview","The first five from our ranking meeting, the sixth slot, and our internal candidate."],
+    ["warm","Warm hold","Reviewed and ranked by at least one member, outside the interview group."],
+    ["new2","Not yet reviewed - new since your sixth-slot pick","These arrived after you sent your sixth-slot pick. None of the committee has seen them."],
+    ["new1","Not yet reviewed - arrived around our meeting","On the site when you made your sixth-slot pick, but never discussed as a group."]
+  ];
+  var KEY = "acs-search-2027-dec-response";
+  var votes = {}, outs = [], reviewer = "";
+  try { var s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) { votes = s.votes || {}; outs = s.outs || []; reviewer = s.reviewer || ""; } } catch(e){}
+  function isNew(c){ return c.group === "new1" || c.group === "new2"; }
+  var news = data.filter(isNew), warms = data.filter(function(c){ return c.group === "warm"; });
+  Object.keys(votes).forEach(function(k){ if (!news.some(function(c){ return c.id === k; })) delete votes[k]; });
+  outs = outs.filter(function(k){ return warms.some(function(c){ return c.id === k; }); });
   function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
-  function persist(){ try { localStorage.setItem(KEY, JSON.stringify({slate: slate, reviewer: reviewer})); } catch(e){} }
+  function persist(){ try { localStorage.setItem(KEY, JSON.stringify({votes: votes, outs: outs, reviewer: reviewer})); } catch(e){} }
   function docUrl(file){
     if (!cfg.folderLink) return "";
     var base = cfg.folderLink.replace(/[?&]dl=\d/, "");
     return base + (base.indexOf("?") > -1 ? "&" : "?") + "preview=" + encodeURIComponent(file) + "&dl=0";
   }
-  function rankText(){
-    var lines = ["ACS Trauma and Acute Care Surgeon search - committee ranking", "Reviewer: " + (reviewer || "(name not entered)"), "Date: " + new Date().toISOString().slice(0,10), ""];
-    slate.forEach(function(id, i){ var c = byId(id); lines.push((i+1) + ". " + c.name); });
-    for (var k = slate.length; k < MAX; k++) lines.push((k+1) + ". (not ranked)");
+  function nDone(){ return news.filter(function(c){ return votes[c.id]; }).length; }
+  function respText(){
+    var lines = ["ACS Trauma and Acute Care Surgeon search - applicants not yet reviewed", "Reviewer: " + (reviewer || "(name not entered)"), "Date: " + new Date().toISOString().slice(0,10), ""];
+    news.forEach(function(c){ lines.push(c.name + ": " + (votes[c.id] === "warm" ? "WARM HOLD" : votes[c.id] === "pass" ? "PASS" : "(no response)")); });
+    lines.push("", "Move out of warm hold: " + (outs.length ? warms.filter(function(c){ return outs.indexOf(c.id) > -1; }).map(function(c){ return c.name; }).join("; ") : "(none)"));
     lines.push("", "Sent from the committee review page.");
     return lines.join("\n");
   }
   function mailHref(){
-    var subj = "ACS search committee ranking - " + (reviewer || "reviewer");
-    return "mailto:" + encodeURIComponent(cfg.to) + "?cc=" + encodeURIComponent(cfg.cc || "") + "&subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(rankText());
+    return "mailto:" + encodeURIComponent(cfg.to) + "?cc=" + encodeURIComponent(cfg.cc || "") + "&subject=" + encodeURIComponent("ACS search - warm hold or pass - " + (reviewer || "reviewer")) + "&body=" + encodeURIComponent(respText());
   }
-
+  function card(c){
+    var v = votes[c.id];
+    var h = '<article class="cand c-' + c.group + '" id="c-' + c.id + '"><div class="badge">&middot;</div>';
+    h += '<div><h3 class="name">' + esc(c.last) + ', ' + esc(c.first) + ' <span style="font-weight:500;color:var(--muted);font-size:14px">' + esc(c.name.replace(/^[^,]+,\s*/, "")) + '</span>' + (c.tag ? '<span class="tag">' + esc(c.tag) + '</span>' : '') + (c.group === "new2" ? '<span class="tag new">New</span>' : '') + '</h3>';
+    h += '<p class="post">' + esc(c.post) + '</p><p class="training">' + esc(c.training) + '</p><div class="avail">Available: ' + esc(c.avail) + '</div><div class="row">';
+    c.docs.forEach(function(d){
+      var u = docUrl(d.file);
+      h += u ? '<a class="doc" href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(d.label) + '</a>' : '<span class="doc off">' + esc(d.label) + '</span>';
+    });
+    if (isNew(c)) h += '<span class="vote"><button type="button" class="w' + (v === "warm" ? ' on' : '') + '" data-v="warm" data-id="' + c.id + '" aria-pressed="' + (v === "warm") + '">Warm hold</button><button type="button" class="p' + (v === "pass" ? ' on' : '') + '" data-v="pass" data-id="' + c.id + '" aria-pressed="' + (v === "pass") + '">Pass</button></span>';
+    return h + '</div></div></article>';
+  }
   function renderList(){
     var q = (document.getElementById("q").value || "").toLowerCase().trim();
-    var shown = data.filter(function(c){ return !q || (c.name + " " + c.post + " " + c.training).toLowerCase().indexOf(q) > -1; });
-    var h = "";
-    shown.forEach(function(c){
-      var pos = slate.indexOf(c.id);
-      var picked = pos > -1, full = slate.length >= MAX && !picked;
-      h += '<article class="cand' + (picked ? ' picked' : '') + '" id="c-' + c.id + '">';
-      h += '<div class="badge">' + (picked ? (pos+1) + '<small>rank</small>' : '&middot;') + '</div>';
-      h += '<div><h3 class="name">' + esc(c.last) + ', ' + esc(c.first) + ' <span style="font-weight:500;color:var(--muted);font-size:14px">' + esc(c.name.replace(/^[^,]+,\s*/, "")) + '</span></h3>';
-      h += '<p class="post">' + esc(c.post) + '</p><p class="training">' + esc(c.training) + '</p><div class="avail">Available: ' + esc(c.avail) + '</div>';
-      h += '<div class="row">';
-      c.docs.forEach(function(d){
-        var u = docUrl(d.file);
-        h += u ? '<a class="doc" href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(d.label) + '</a>' : '<span class="doc off" title="Materials link not configured yet">' + esc(d.label) + '</span>';
-      });
-      h += '<button type="button" class="pick' + (picked ? ' on' : '') + '" data-id="' + c.id + '"' + (full ? ' disabled title="Your slate is full - remove someone first"' : '') + '>' + (picked ? 'Remove from my top 8' : (full ? 'Slate full' : 'Add to my top 8')) + '</button>';
-      h += '</div></div></article>';
+    var h = "", n = 0;
+    GROUPS.forEach(function(g){
+      var shown = data.filter(function(c){ return c.group === g[0] && (!q || (c.name + " " + c.post + " " + c.training).toLowerCase().indexOf(q) > -1); });
+      if (!shown.length) return;
+      n += shown.length;
+      h += '<div class="grp g-' + g[0] + '"><h2>' + g[1] + ' (' + shown.length + ')</h2><p>' + g[2] + '</p></div>' + shown.map(card).join("");
     });
     document.getElementById("list").innerHTML = h || '<p class="training">No candidates match that filter.</p>';
-    document.getElementById("count").textContent = shown.length + " of " + data.length + " candidates";
+    document.getElementById("count").textContent = n + " of " + data.length + " candidates";
   }
-  function renderSlate(){
-    var h = "";
-    for (var i = 0; i < MAX; i++){
-      var id = slate[i];
-      if (id){
-        var c = byId(id);
-        h += '<li class="slot"><span class="n">' + (i+1) + '</span><span class="who" title="' + esc(c.name) + '">' + esc(c.last) + ', ' + esc(c.first) + '</span><span class="ctl">'
-          + '<button type="button" data-mv="-1" data-i="' + i + '" aria-label="Move up"' + (i === 0 ? ' disabled' : '') + '>&uarr;</button>'
-          + '<button type="button" data-mv="1" data-i="' + i + '" aria-label="Move down"' + (i === slate.length-1 ? ' disabled' : '') + '>&darr;</button>'
-          + '<button type="button" class="x" data-rm="' + i + '" aria-label="Remove">&times;</button></span></li>';
-      } else h += '<li class="slot empty"><span class="n">' + (i+1) + '</span><span>open</span><span></span></li>';
-    }
-    document.getElementById("slots").innerHTML = h;
-    document.getElementById("slate-sub").textContent = slate.length + " of 8 chosen. Rank 1 is your strongest candidate.";
-    var ready = slate.length > 0;
+  function renderSide(){
+    document.getElementById("sub").textContent = nDone() + " of " + news.length + " answered.";
+    document.getElementById("resp").innerHTML = news.map(function(c){ var v = votes[c.id]; return '<li class="' + (v === "warm" ? "w" : v === "pass" ? "p" : "") + '"><span>' + esc(c.last) + ', ' + esc(c.first) + '</span><span>' + (v === "warm" ? "Warm hold" : v === "pass" ? "Pass" : "open") + '</span></li>'; }).join("");
+    document.getElementById("outs").innerHTML = warms.map(function(c){ return '<label><input type="checkbox" data-out="' + c.id + '"' + (outs.indexOf(c.id) > -1 ? ' checked' : '') + '> ' + esc(c.last) + ', ' + esc(c.first) + '</label>'; }).join("");
+    var ready = nDone() > 0;
     var m = document.getElementById("mail"); m.setAttribute("aria-disabled", ready ? "false" : "true"); m.href = ready ? mailHref() : "#";
-    document.getElementById("copy").disabled = !ready; document.getElementById("clear").disabled = !ready;
-    document.getElementById("preview").textContent = rankText();
+    document.getElementById("copy").disabled = !ready; document.getElementById("clear").disabled = !(ready || outs.length);
+    document.getElementById("preview").textContent = respText();
     document.getElementById("reviewer").value = reviewer;
   }
-  function render(){ renderList(); renderSlate(); }
+  function render(){ renderList(); renderSide(); }
   function setStatus(t, cls){ var el = document.getElementById("status"); el.textContent = t; el.className = "status " + (cls || ""); }
-
   document.addEventListener("click", function(e){
     var b = e.target.closest("button"); if (!b) return;
-    if (b.dataset.id){
-      var i = slate.indexOf(b.dataset.id);
-      if (i > -1) slate.splice(i, 1); else if (slate.length < MAX) slate.push(b.dataset.id);
+    if (b.dataset.v){
+      if (votes[b.dataset.id] === b.dataset.v) delete votes[b.dataset.id]; else votes[b.dataset.id] = b.dataset.v;
       persist(); render(); setStatus("");
-    } else if (b.dataset.mv){
-      var k = +b.dataset.i, j = k + (+b.dataset.mv);
-      if (j < 0 || j >= slate.length) return;
-      var t = slate[k]; slate[k] = slate[j]; slate[j] = t; persist(); render();
-    } else if (b.dataset.rm){
-      slate.splice(+b.dataset.rm, 1); persist(); render();
     } else if (b.id === "copy"){
-      var txt = rankText();
-      function fallback(){ var ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); setStatus("Copied. Paste it into an email to " + cfg.to + ".", "ok"); } catch(x){ setStatus("Copy failed - select the text under What gets sent and copy it by hand.", "err"); } document.body.removeChild(ta); }
+      var txt = respText();
+      var fallback = function(){ var ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); setStatus("Copied. Paste it into an email to " + cfg.to + ".", "ok"); } catch(x){ setStatus("Copy failed - select the text under What gets sent and copy it by hand.", "err"); } document.body.removeChild(ta); };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function(){ setStatus("Copied. Paste it into an email to " + cfg.to + ".", "ok"); }, fallback); else fallback();
     } else if (b.id === "clear"){
-      if (b.dataset.armed){ slate = []; delete b.dataset.armed; b.textContent = "Clear my slate"; persist(); render(); setStatus("Slate cleared."); }
-      else { b.dataset.armed = "1"; b.textContent = "Click again to confirm"; setTimeout(function(){ delete b.dataset.armed; b.textContent = "Clear my slate"; }, 4000); }
+      if (b.dataset.armed){ votes = {}; outs = []; delete b.dataset.armed; b.textContent = "Clear my choices"; persist(); render(); setStatus("Choices cleared."); }
+      else { b.dataset.armed = "1"; b.textContent = "Click again to confirm"; setTimeout(function(){ delete b.dataset.armed; b.textContent = "Clear my choices"; }, 4000); }
     }
+  });
+  document.addEventListener("change", function(e){
+    var id = e.target.dataset && e.target.dataset.out; if (!id) return;
+    var i = outs.indexOf(id); if (e.target.checked && i < 0) outs.push(id); else if (!e.target.checked && i > -1) outs.splice(i, 1);
+    persist(); renderSide();
   });
   document.getElementById("mail").addEventListener("click", function(e){
     if (this.getAttribute("aria-disabled") === "true"){ e.preventDefault(); return; }
-    if (!reviewer){ e.preventDefault(); setStatus("Please enter your name first so the tally can credit your ranking.", "err"); document.getElementById("reviewer").focus(); return; }
-    if (slate.length < MAX && !this.dataset.warned){ this.dataset.warned = "1"; e.preventDefault(); setStatus("You have ranked " + slate.length + " of 8. Click again to send anyway, or add more first.", "err"); return; }
-    setStatus("Your email program should open with the ranking filled in. If nothing opens, use Copy ranking text and send it to " + cfg.to + ".");
+    if (!reviewer){ e.preventDefault(); setStatus("Please enter your name first so the tally can credit your response.", "err"); document.getElementById("reviewer").focus(); return; }
+    if (nDone() < news.length && !this.dataset.warned){ this.dataset.warned = "1"; e.preventDefault(); setStatus("You have answered " + nDone() + " of " + news.length + ". Click again to send anyway, or finish first.", "err"); return; }
+    setStatus("Your email program should open with the response filled in. If nothing opens, use Copy response text and send it to " + cfg.to + ".");
   });
-  document.getElementById("reviewer").addEventListener("input", function(){ reviewer = this.value; persist(); document.getElementById("preview").textContent = rankText(); document.getElementById("mail").href = slate.length ? mailHref() : "#"; });
+  document.getElementById("reviewer").addEventListener("input", function(){ reviewer = this.value; persist(); document.getElementById("preview").textContent = respText(); document.getElementById("mail").href = nDone() ? mailHref() : "#"; });
   document.getElementById("q").addEventListener("input", renderList);
-
-  var foot = "Materials as of " + cfg.updated + ". " + data.length + " candidates. Rankings go to " + cfg.to + (cfg.deadline ? ". Please send yours by " + cfg.deadline + "." : ".");
-  if (!cfg.folderLink) foot += " Document links are not configured yet.";
+  var foot = "Materials as of " + cfg.updated + ". " + data.length + " active candidates. Responses go to " + cfg.to + (cfg.deadline ? ". Please send yours by " + cfg.deadline + "." : ".");
   document.getElementById("foot").textContent = foot;
   render();
 })();
